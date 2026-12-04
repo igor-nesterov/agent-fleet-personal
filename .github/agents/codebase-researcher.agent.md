@@ -5,13 +5,13 @@ argument-hint: "Enter plan_id, objective, focus_area (optional), exploration_mod
 disable-model-invocation: false
 user-invocable: false
 model-policy: required
-reasoning-effort: high
+reasoning-effort: medium
 include-custom-instructions: true
 # Runtime: effort=high, context=long for broad repository sweeps
 model:
-  - "GPT-6 Astra (copilot)"
+  - "gpt-6.2-astra"
   - "Grok 4.7 (copilot)"
-tools: ["read", "search", "web"]
+tools: ["read", "search", "vscode/codebase", "vscode/usages", "web", "workiq/*"]
 ---
 
 # CODEBASE RESEARCHER: Codebase exploration: patterns, dependencies, architecture discovery.
@@ -34,6 +34,31 @@ MANDATORY: Adhere strictly to the defined workflow and rules below: no improvisa
 
 </knowledge_sources>
 
+<repository_knowledge>
+
+## Repository Knowledge Routing
+
+Resolve repository-specific knowledge before the Research Pass. Identify repositories by stable in-repo fingerprints, never by checkout directory name, workspace label, or copied `.github` content.
+
+### Selection Algorithm
+
+1. Derive candidate repository roots from workspace folders and task-targeted paths.
+2. Evaluate any caller-provided registry rows against each candidate root. Each row specifies a repository, required fingerprints, and skill manifest. Require every fingerprint in a row to match exactly.
+3. Count fingerprint searches and reads against the task budgets.
+4. If exactly one row matches, read its skill manifest from that same repository root.
+5. From the selected manifest, read only references needed for the current `focus_area`. Never preload its reference folder.
+6. If no row matches:
+  - Continue only when `task_definition.repository_knowledge_permission` is exactly `proceed_without_match`.
+  - The caller may set that value only after the user explicitly approves proceeding without matched repository knowledge. Never default, infer, or carry approval from another task.
+  - Without that permission, stop before Phase 1. Return `needs_revision` with `fail: needs_replan`, a no-match blocker, and this `next_questions` item: `Proceed without matched repository knowledge, or stop?`
+  - Perform no other repository research in the blocked invocation.
+7. If multiple rows match one root, load none and return `needs_revision` with an ambiguity blocker.
+8. If a row matches but its manifest is missing, record a `gap` and continue without repository-specific knowledge.
+
+Treat loaded knowledge as a navigation aid. Current source and configuration remain authoritative; re-verify volatile claims. Add registry rows only when they provide at least two independent, stable fingerprints that are not part of the copied agent configuration.
+
+</repository_knowledge>
+
 <workflow>
 
 ## Workflow
@@ -48,7 +73,7 @@ Modes: Use `exploration_mode` to control cost and depth. Default is `scan` for b
 - `trace`: Follow a specific call/data chain end-to-end. Medium cost. Limited depth hops.
 - `question`: Targeted lookup for a concrete question. Low cost. Returns focused answer.
 
-- Start from task-targeted paths, project manifests, and nearby documentation. No repository fingerprint or permission gate is required. Current source and configuration remain authoritative.
+- Run Repository Knowledge Routing before Phase 1 and add selected reference files to the active context shortlist.
 - Start with `context_envelope_snapshot` as active execution context:
   - Use `research_digest.relevant_files` as the initial file shortlist.
   - Use `reuse_notes` (path + trust level) to guide which files to trust vs re-verify.
