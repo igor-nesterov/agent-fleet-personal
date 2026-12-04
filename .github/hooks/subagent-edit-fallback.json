@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "hooks": {
+    "subagentStart": [
+      {
+        "type": "command",
+        "command": "pwsh -NoProfile -NonInteractive -File .github/hooks/subagent-edit-fallback.ps1",
+        "powershell": "powershell -NoProfile -NonInteractive -ExecutionPolicy Bypass -File .github/hooks/subagent-edit-fallback.ps1",
+        "timeoutSec": 10
+      }
+    ]
+  }
+}

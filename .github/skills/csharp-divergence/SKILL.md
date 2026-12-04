@@ -1,172 +1,105 @@
 ---
 name: csharp-divergence
-description: 'Mandatory TeamLead workflow before planning, routing or dispatching .NET implementation at any complexity. Nontrivial features, fixes, refactors and simplifications use isolated senior-csharp-developer and senior-csharp-developer-alt candidates; explicitly trivial mechanical changes use single mode. Defines frozen inputs, blinded worktrees, sealing, verification, selection, integration and cleanup. Participants load only for their assigned divergence role.'
+description: 'Multi-model C# orchestration and blending workflow owned by dotnet-lead. Routes trivial mechanical work to senior-csharp-integrator, standard nontrivial work through slice implementation + adversarial SDET challenge + blend, and explicit deep divergence through isolated dual-candidate synthesis.'
 ---
 
-# C# divergence
+# C# Department Orchestration & Blending
 
-## Entry and mode selection
+Internal coordination workflow loaded by `dotnet-lead` before routing, dispatching, or blending `.NET` implementation work across its 4 internal workers (`senior-csharp-architect`, `senior-csharp-developer`, `senior-csharp-integrator`, `senior-csharp-sdet`).
 
-- TeamLead MUST LOAD this skill BEFORE planning/routing or dispatch of ANY .NET production/unit-TDD implementation, at ANY complexity, including nontrivial LOW bug fixes.
-- `analyst` loads BEFORE constructing a .NET implementation DAG. Both developers load before implementation or operational work; advice/research alone does not require coordination.
-- Test/performance/review/release/documentation participants load only on divergence input, including selected/integrated handoffs. Follow the assigned role below, not another role's authority.
-- Docs, research, diagnosis-only, deployment and C# discussion do not themselves require a pair. Unknown incident cause goes to `diagnostics-engineer` before implementation; forward `debugger_diagnosis`, do not rederive a known diagnosis without falsifying evidence.
-- Only TeamLead authorizes `divergence.mode: single`, with one explicit `single_reason` identifying an obvious trivial mechanical change. Complexity labels alone are not triviality.
-- Single mode: delegate one suitable implementer with the decision/reason, assigned root/scope, acceptance criteria and implementation handoff. Keep ordinary TDD, independent verification, review and approval gates. Do NOT manufacture paired identities, two worktrees, frozen-ref bookkeeping, seals or comparison.
-- Otherwise nontrivial .NET features, fixes, refactors and simplifications ALWAYS use BOTH `senior-csharp-developer` and `senior-csharp-developer-alt`.
-- Missing/unavailable named workers, required declared tools, contexts or outputs BLOCK/escalate; never downgrade to single, `code-quality-engineer`, or another substitute. Check capabilities before every dispatch; validation requires execution tools, edits require `edit`.
-- TeamLead only orchestrates: construct/filter payloads, dispatch, track state and select from specialist evidence. Delegate technical comparisons and ALL shell/Git/worktree preparation, integration and cleanup to existing capable roles. No direct project work or nested worker delegation.
-- Maximum concurrent agents is 2, or a stricter configured limit. Serialized candidates still need separate fresh contexts and complete blinding.
+`TeamLead` and `analyst` treat `dotnet-lead` as a single atomic implementation owner; all multi-model slicing, adversarial challenging, worktree isolation, and synthesis stay inside `dotnet-lead` and return one verified artifact to `TeamLead`.
 
-## Paired DAG
+## Worker Roster & Specializations
 
-```text
-diagnosis if unknown -> prepare_worktrees -> implement A + implement B
-  -> BOTH sealed -> test BOTH -> performance if required -> compare/select
-  -> integrate_selected ONCE -> integrated retest/review gates
-  -> applicable release/docs -> owned cleanup
-```
+Models and reasoning effort are configured strictly in each worker's YAML frontmatter; do not hardcode or assume specific model vendors in prompts or payloads.
 
-- TeamLead/analyst use this DAG even for LOW ephemeral plans; preserve dependencies and `conflicts_with`, not just complexity-based waves.
-- Preparation, integration and cleanup are separate TeamLead delegations to `senior-csharp-developer` in fresh operational contexts. An implementation candidate never prepares its peer, integrates itself or spawns workers.
-- Candidate/preparation and pre-selection verification waves MUST NOT trigger normal integration/commit gates. Integrated specialist retests and later review gates concern the SAME accumulated selected/integrated artifact, not two extra candidate reviews or an empty verification-task diff.
+| Worker | Specialization |
+|---|---|
+| `senior-csharp-architect` | Complex core C#/.NET implementation, architectural cohesion, and **final synthesis/blending** across workers and SDET findings. |
+| `senior-csharp-developer` | Parallel non-overlapping slice implementation (domain, storage, handlers, algorithms) OR 2nd independent candidate in `paired` mode. |
+| `senior-csharp-integrator` | DTOs, DI registration, configuration wiring, boilerplate slices, mechanical/trivial edits, and isolated worktree preparation/cleanup. |
+| `senior-csharp-sdet` | Adversarial SDET breaker: CRAP/duplication/mutation/UML audit + writes adversarial unit tests (edge, null/limit, cancellation, state-transition) in the solution's established test framework. Never edits production `.cs`. |
 
-## Common contracts (augment the generic task payload)
+## Execution Context Contract (Read vs Write Surfaces & Build Isolation)
 
-- Use canonical `task_definition.acceptance_criteria`, `implementation_handoff`, `debugger_diagnosis` and filtered `context_snapshot`, never `ac`/`handoff` aliases.
-- Map applicable planner fields unchanged into delegated `task_definition` at EVERY complexity. Runtime preparation resolves IDs/absolute roots/refs; planners never invent paths or commits.
-- Immutable refs include location and SHA-256. Freeze requirements, acceptance, common tests/commands, budget and limits before either candidate starts. `budget_ref` may record an agreed not-applicable decision, never arbitrary thresholds.
-- Candidate payloads contain ONLY their own identity/root and equal frozen inputs. Operational payloads may contain `candidate_set`/root mappings; independent verifiers receive both `candidate_targets` ONLY after BOTH seals. Never leak these collections through filtered plans, envelopes, logs or tool results into candidate contexts.
+Every worker dispatch passes explicit `execution_context` fields so read scope, write surfaces, and build concurrency never conflict:
 
-```yaml
-operation: implement | prepare_worktrees | integrate_selected | cleanup_worktrees
-execution_context:
-  working_directory: absolute assigned repository/worktree root
-  base_commit: full frozen SHA
-  base_snapshot_ref: immutable manifest ref and sha256 # approved relevant dirty input included
-  allowed_paths: [assigned scope]
-  shared_readonly_refs: [explicit frozen requirements/base artifacts]
-divergence:
-  mode: single | paired
-  single_reason: TeamLead triviality decision # single only; no paired fields required
-  group_id: string
-  round_id: string
-  candidate_id: string # own identity only
-  agent_name: actual assigned named worker
-  requirements_ref: immutable ref and sha256
-  acceptance_ref: immutable ref and sha256
-  tests_ref: immutable ref and sha256
-  budget_ref: immutable ref and sha256
-  limits_ref: immutable ref and sha256
-candidate_set: [object] # operational only: distinct IDs, agent names and absolute roots
-owned_paths: [absolute explicitly owned candidate paths] # operational only
-preparation_result: object # frozen refs/base, dirty baseline manifest, own-root mapping, owned_paths
-artifact_ref: {manifest: absolute immutable patch/snapshot manifest path, sha256: digest}
-candidate_targets: [object] # BOTH sealed identities/roots/base refs/artifacts for independent verification
-harness_ref: immutable shared test/fixture revision and provenance/digest # when applicable
-selection_record:
-  group_id: string
-  round_id: string
-  selected_id: string
-  rejected_ids: [string]
-  artifact_ref: object
-  evidence_refs: [string]
-  reasons: [string]
-integration_result:
-  selected_id: string
-  artifact_ref: object
-  integrated_artifact_ref: object # actual integrated content/revision, not assumed candidate HEAD
-  dirty_preservation: object
-  retained_paths: [string]
-  blockers: [string]
-```
+- `working_directory`: absolute target checkout root where commands execute and relative `allowed_paths` resolve.
+- `read_roots`: array of absolute roots the worker may read/search (defaults to `[working_directory]`; in `challenge`, includes `starting_snapshot_ref.snapshot_dir` when dirty; in `paired` audit/synthesis, includes `worktree_state.candidate_roots`).
+- Grant the specific trusted installed skill resources needed for verification read-only. Do not broaden a blind candidate's scope to the main checkout or its peer to obtain a verifier.
+- `allowed_paths`: source, project and test/fixture edit scope relative to `working_directory` (`[]` forbids edits). Every child scope, including expanded globs for re-slicing, reconciliation, blending, frozen tests and integration, must resolve to a subset of TeamLead's parent `allowed_paths`, mapped by repo-relative path into isolated worktrees. If the required scope exceeds the grant or containment cannot be established, return `needs_revision` to TeamLead with the exact paths; do not dispatch the expansion.
+- `worktree_admin_roots`: explicitly owned roots for snapshots, worktree setup/replay/freeze, temporary baseline checks, integration staging and post-gate cleanup.
+- `artifact_output_roots`: explicitly authorized build/test outputs (`bin/`, `obj/`, `TestResults/`, coverage/TRX files) when execution is permitted, and owned integration staging if expressly granted. Neither root type grants additional source/test edit scope.
+- `parallel_slice`: derived strictly from concurrent workers editing the **same `working_directory`**: `parallel_slice = (same_checkout_concurrent_workers >= 2)`. Always `false` when `same_checkout_concurrent_workers == 1` (single-worker waves or `max_concurrent_workers == 1`) AND always `false` for isolated `paired` worktrees (`candidate_a`, `candidate_b` have distinct `working_directory` roots). When `parallel_slice == true`, workers author production slice code (plus unit tests **only when `no_tests_waiver.effective == false`**) and skip `dotnet build`, `MSBuild`, and test execution (`test_outcome: "deferred_parallel_slice"`).
+- **Department concurrency, Contract-Lock & Build-Closed Slice Rules:** Read `dotnet_department.max_concurrent_workers` from `config_snapshot` (or `.github/agents/TeamLead/gem-team.yaml` when invoked directly; default `3`, clamped `1..3`). Set `same_checkout_concurrent_workers = min(slice_count, max_concurrent_workers)`.
+  - **Concurrent multi-slice (`same_checkout_concurrent_workers >= 2`, `parallel_slice: true`):** Valid ONLY when **(a)** `allowed_paths` are strictly disjoint, **(b)** each shared hotspot file (`*.csproj`, `Directory.Packages.props`, `Directory.Build.*`, `Program.cs`, `Startup.cs`, DI `ServiceCollectionExtensions.cs`) is assigned to **at most one designated writer** (`senior-csharp-integrator` or `senior-csharp-architect`), and **(c)** cross-slice contracts/DTOs/signatures already exist on disk or are specified verbatim in each worker's `implementation_handoff`.
+  - **Build-Closed Sequential Rule (`same_checkout_concurrent_workers == 1`, `parallel_slice: false`):** Split work into sequential `parallel_slice: false` slices ONLY when **every intermediate slice compiles and passes tests independently** on its own `allowed_paths` (for example additive contract/DTO first, consumer/DI second). Whenever two changes are **mutually build-dependent** (such as a constructor/signature change and its callers/DI registration that cannot compile apart), assign both sides to **one worker** (`senior-csharp-architect`, `parallel_slice: false`) with unified `allowed_paths` (or run concurrently with `parallel_slice: true` if Contract-Lock holds and `max_concurrent_workers >= 2`) - never dispatch an unbuildable half-slice with `parallel_slice: false`.
+- **Intake-resolved `no_tests_waiver.effective` (authoring + execution):** Resolve waiver eligibility **once at intake**: `no_tests_waiver.effective = (no_tests_waiver.approved == true && test_projects_found == 0)`. If any applicable test project exists in the repository, `no_tests_waiver.effective` MUST be `false` (an existing test suite is never skipped by a waiver). Forward `no_tests_waiver` (`{ approved, effective, authorized_by, reason }`) unchanged to every worker and gate; when `no_tests_waiver.effective == true`, `dotnet-lead` assigns production-only `allowed_paths` (zero test paths) and **all workers skip both test-file creation and test execution** across `fast`, `challenger` (`parallel_slice: false | true`), and `paired`.
+- **Latest-attempt supersession, pre-cleanup gate vs post-gate cleanup & `candidate_step2_status`:**
+  - **Latest-attempt supersession rule:** Evaluate completion and `blockers` on the **latest (authoritative) invocation for each required operation/slice**: an authorized retry (`challenge`/`paired_audit` max 1 retry), re-sliced Wave-1A dispatch, `reconcile_slices`, or subsequent `blend_fixes` round returning `status == "completed"` with empty `blockers` **supersedes** the prior failed/`needs_revision` attempt for gating while retaining earlier attempts in `workers_used` / `blend_summary` / `verification_evidence` history.
+  - **Pre-cleanup required steps** (`capture_starting_snapshot` when dirty, `fast`, all `challenger` steps, and `paired` pre-cleanup steps `prepare_worktrees`, `author_frozen_acceptance`, `freeze_acceptance_suite`, `paired_audit`, `synthesize_and_integrate`): gated on each operation's latest invocation at Step 3 Implementation Verification Gate (and `paired_audit` is explicitly gated **before** `synthesize_and_integrate` touches `working_directory`). An unedited passing checkout after a required operation's latest attempt returned `needs_revision`, `failed`, or non-empty `blockers` is **never** completion.
+  - **Post-gate cleanup (`cleanup_worktrees`):** Dispatched **only after** Step 3 Implementation Verification Gate passes, setting **both** top-level `gate_passed: true` **and** `worktree_state.gate_passed = true` (when `worktree_state` is present); gates `dotnet-lead`'s **final completion response** to `TeamLead` rather than Step 3 itself, reporting top-level `removed_paths` / `retained_paths` regardless of whether `worktree_state` exists. If `cleanup_worktrees` returns `status != "completed"` or non-empty `blockers`, preserve the verified `working_directory` changes and return `status: "needs_revision"` with cleanup `blockers` and top-level `retained_paths`.
 
-### Seal and evidence interfaces
+## Mode Selection (Owned by `dotnet-lead`)
 
-- Seal an immutable patch/snapshot plus SHA-256 manifest covering ALL tracked/untracked additions, modifications, deletions and binaries. List exact evidence-file-only exclusions; never exclude source.
-- An uncommitted candidate is valid: both HEADs may still equal `base_commit`. No fictional `candidate_commit`, forced commit, push, merge or publication into the original shared checkout.
-- Seal unsuccessful output too, with failure evidence and untested limits. Missing/unavailable/unsealed output blocks comparison. A conclusively failing sealed candidate may lose to a verified passing candidate; unexecuted required verification is not a conclusive failure.
-- Preserve exact commands, exit codes INCLUDING 0, identifiers and digests; do not omit/trim them as prose. Evidence records applicability, results and limits, not self-approval.
-- Developers augment their normal output with `execution_context`, `divergence`, `seal_state: sealed | unsealed`, `artifact_ref`, `changed_files`, `verification_evidence`, `rationale`, `untested_limits`, `blockers`, `next_owner: TeamLead`. Operational output adds applicable `preparation_result`/`integration_result` and retained paths.
-- `rationale` covers correctness/contracts, simplicity/maintainability and applicable measured metrics. Alternate `quality_checks` retain tool/revision, applicability, executed/passed/failed/unavailable/not_applicable status and evidence/limits; never invent metrics.
-- Test/performance outputs augment the normal result with the following per-candidate evidence; performance also records measurements and unmeasured limits. Review output adds `artifact_ref` and `reviewed_identity`.
+Initialize `baseline_state: { intake_head_sha, verified_passing_tests: [], wave1_added_tests: [], preexisting_dirty_files, starting_snapshot_ref }` **once at Step 1 (Intake)** before entering `fast`, `challenger`, or `paired` (recall `starting_snapshot_ref.snapshot_dir` stores only the `preexisting_dirty_files` delta, so every intake file comparison uses **`intake_head_sha` overlaid with `starting_snapshot_ref`**, never `snapshot_dir` alone!). Select the lightest mode that matches task scope and user intent:
 
-```json
-{
-  "candidate_results": [{
-    "group_id": "string", "round_id": "string", "candidate_id": "string",
-    "working_directory": "absolute root", "base_snapshot_ref": "string",
-    "artifact_ref": {}, "acceptance_ref": "string", "harness_ref": "string",
-    "tested_identity": "string",
-    "runs": [{"command": "string", "exit_code": 0, "result": "string"}],
-    "untested_limits": ["string"]
-  }]
-}
-```
+1. **`fast` (Obvious trivial / behavior-preserving mechanical change):**
+   - Dispatch `senior-csharp-integrator` (`parallel_slice: false`, scoped `allowed_paths`, `baseline_state`, `no_tests_waiver`). Use existing regression tests for mechanical edits. Verify unexplained pre-existing failures with `verify_baseline` before repair; stop unless confirmed regression. Require latest completion, case evidence (or waiver) and Step 3 verification before snapshot cleanup.
+2. **`challenger` (Default for ALL nontrivial .NET features, bug fixes, and refactors):**
+   - **Wave 1A - Intake Pinned `baseline_state` & Slice Implementation:**
+     - Use intake-initialized `baseline_state` (`intake_head_sha`, `preexisting_dirty_files`, and `starting_snapshot_ref` captured via `capture_starting_snapshot` when dirty).
+     - **Single worker or build-closed sequential:** Assign mutually build-dependent changes to one architect invocation (`parallel_slice: false`). Verify unexplained pre-Wave-1 failures with `verify_baseline` before repair; collect exact observed passes from worker case evidence.
+     - **Concurrent multi-slice (`same_checkout_concurrent_workers >= 2` meeting Contract-Lock Rule):** Dispatch `same_checkout_concurrent_workers` (`2..3`) workers in parallel with `parallel_slice: true` across `senior-csharp-architect` (core logic), `senior-csharp-developer` (secondary domain/handler slice), and `senior-csharp-integrator` (DTO/DI/wiring slice), omitting test paths/authoring when `no_tests_waiver.effective == true`.
+     - **Blocker check:** Re-slice/re-dispatch only within the parent scope, or escalate `needs_revision` to TeamLead.
+   - **Wave 1B - Post-Parallel Consolidation, Composite-Intake `wave1_added_tests` & `reconcile_slices` (Before SDET):**
+     - Compute `wave1_added_tests` by diffing test files in `working_directory` against **`intake_head_sha` overlaid with `starting_snapshot_ref`** (`effective_intake_file(path)`: clean intake files read from `intake_head_sha`, dirty intake files read from `starting_snapshot_ref.snapshot_dir` / deleted manifest - NEVER `snapshot_dir` alone!). When `parallel_slice: true` was used, `dotnet-lead` runs the consolidated repository build and Wave-1/targeted test suite (`executed > 0` unless `no_tests_waiver.effective == true`).
+     - Use [Case Evidence](../dotnet-engineering/SKILL.md#case-evidence) to establish `wave1_added_tests` independently of runner passes. Record only observed passes in `verified_passing_tests` and refresh after valid reconciliation/blending. Route incomplete test evidence to SDET for test/filter/environment correction before triaging observed failures.
+     - Route compile errors or valid Wave-1 case failures to the slice owner or architect (`reconcile_slices`, at most one dispatch with two internal attempts). For actual pre-Wave-1 failures, check reachability and use `verify_baseline` if inconclusive, before reconciliation. Stop with `needs_revision` and `baseline_check` unless attribution is confirmed regression.
+   - **Wave 2 - Cross-Family Adversarial Challenge:**
+     - Dispatch `senior-csharp-sdet` (`operation: challenge`, `baseline_state`, `no_tests_waiver`, `read_roots` = `[working_directory, starting_snapshot_ref.snapshot_dir]` when `starting_snapshot_ref` is present else `[working_directory]`, `allowed_paths` scoped strictly to actual repository test/fixture directories such as `*.Tests/**`, `tests/**`, or `test/**` - or `[]` when `no_tests_waiver.effective == true` - plus `artifact_output_roots`).
+     - SDET applies [Case Evidence](../dotnet-engineering/SKILL.md#case-evidence) to Wave-1, SDET-authored and task-required cases. Only a valid audit routes actual failures to production triage.
+   - **Wave 3 - Deterministic Per-Failure Routing & Synthesis:**
+     - **Incomplete, blocked or failed audit:** Do not dispatch `blend_fixes`. For correctable test/filter/environment gaps, retry SDET at most once; otherwise stop with `failed` or `needs_revision` and retain the intake snapshot if present.
+     - **Any `unverified_baseline` entries in `failure_classifications[]` (including `mixed_failures`):** Triage all `unverified_baseline` entries **first** (before `blend_fixes`). Check `git diff` + `vscode/usages` reachability; if inconclusive, map `unverified_baseline` case IDs into `suspect_tests` and dispatch `senior-csharp-integrator` (`operation: verify_baseline`, `allowed_paths: []`, `worktree_admin_roots`, `baseline_state`, `suspect_tests`).
+       - If **any** `unverified_baseline` test resolves to `"preexisting_failure"`, `"ambiguous_dirty_baseline"`, `"inconclusive_skipped"`, or `"inconclusive_not_found"`, **STOP and return `status: "needs_revision"`** to `TeamLead` including `baseline_check`, `failure_classifications`, and any `starting_snapshot_ref.snapshot_dir` in `retained_paths` without auto-patching. Otherwise promote proven Wave-1 regressions to `confirmed_regression`.
+     - **Remaining `exposing_bug` / isolated-verified `confirmed_regression` failures (or proven contract/logic/duplication defects):** Verify `confirmed_regression` items include isolated-rerun evidence (rerun in isolation first if missing; stop with `fail: "flaky"` / `needs_revision` on unexplained nondeterminism), then dispatch `senior-csharp-architect` (`operation: blend_fixes` with those exact items, max 2 internal attempts per dispatch, max 2 `blend_fixes` dispatches total before returning `needs_revision`).
+     - **Passing case evidence (or effective waiver) and no actionable defects or blockers:** Proceed to Step 3 Implementation Verification Gate, then clean `starting_snapshot_ref` if created.
 
-## Operational role: prepare_worktrees
+## Paired Mode
 
-1. Inspect dirty status and record the staged/unstaged/untracked baseline. Preserve unrelated user changes. Never stash/reset/commit user work.
-2. Freeze the same full `base_commit` and content-addressed `base_snapshot_ref` for both. Relevant dirty prerequisites require user approval and identical snapshots in both roots; unresolved approval/preservation prerequisites block.
-3. Provision two distinct IDs/agent names and absolute isolated worktree roots from the frozen base. Return group/round, own-root mappings, frozen requirements/acceptance/tests/budget/limits, dirty baseline and explicit `owned_paths` in `preparation_result`.
-4. Finish before either candidate starts. Do not implement. TeamLead dispatches fresh candidate contexts containing only the candidate's opaque owned root/identity, identical acceptance criteria, commands, limits and implementation handoff.
+Only when the user or TeamLead explicitly requests competing implementations. Forward the relevant nested contracts without aliases; keep candidate inputs blind.
 
-## Developer role: implement
+1. **Prepare and freeze:** Integrator prepares detached worktrees at `intake_head_sha` (`worktree_state.base_commit`), checks main HEAD and overlap of `planned_candidate_paths` (union of candidate and frozen-test scopes) with dirty paths, and replays only approved snapshot paths identically. Under waiver, skip authoring/freezing and use `{ "filter": "", "methods": [], "required_cases": [], "authored_in_step1": [], "files": [] }`. Otherwise, ask SDET to author shared tests if needed against `frozen_contract_spec`, then integrator freezes them as described in [Case Evidence](../dotnet-engineering/SKILL.md#case-evidence). Check dirty overlap before copying; hash matching frozen files in both roots. Preserve their byte hashes separately from implementation changes.
+2. **Implement and pin:** Dispatch architect and developer in their respective roots with `read_roots: [own root]`, `parallel_slice: false`, identical contract/task inputs, and scoped `allowed_paths` excluding frozen files (production only under waiver). Provide only that candidate's starting-state inputs, not peer paths, evidence or main checkout access. Apply [Candidate Seals](#candidate-seals) and [Paired Failure Provenance](../dotnet-engineering/SKILL.md#paired-failure-provenance). Route Step-2 evidence gaps to SDET/test-filter-environment correction, not baseline or production repair. Normalize non-empty candidate `blockers` to `candidate_step2_status.<id>: "blocked"`. Candidates are alternatives: proceed if at least one is completed with a valid seal, subject to shared baseline attribution.
+3. **Audit:** SDET receives `worktree_state`, `baseline_state`, `frozen_acceptance_suite`, `no_tests_waiver`, each candidate's scope, pinned seals and required cases, and `candidate_step2_status`. Read both roots (and authorized baseline inputs); `allowed_paths: []`, with explicit build/test output roots. Follow [Paired Audit](#paired-audit).
+4. **Integrate:** Pass the latest accepted audit and pinned evidence to architect. Authorize the main target scope, candidate/baseline reads, and a fresh owned staging area under explicit artifact or worktree admin roots. Follow [Paired Integration](#paired-integration).
+5. **Gate, then clean:** Lead independently checks the actual main delta and bytes/tombstones against the selected transfer, verifies frozen bytes, and gates build and case evidence (or build-only under waiver). Only after the verification gate passes, pass both `gate_passed: true` flags to integrator. Clean owned candidates, staging and intake snapshot through `cleanup_worktrees`; retain them and report `retained_paths` on synthesis/gate failure.
 
-1. Advice/research may run directly. Before production/unit-TDD edits, require TeamLead's explicit single decision/reason or complete paired envelope. Otherwise request the decision/route back to TeamLead without edits or child delegation.
-2. In paired mode verify own identity/root and frozen base/snapshot digests before editing. Do not change the frozen requirements, acceptance, tests, budget or limits.
-3. Treat assigned `execution_context.working_directory` as repository root for EVERY command/read/edit/search. Worktrees are NOT OS/security sandboxes: instruction-level ban on peer branch/worktree/patch reads, listing peer roots and outside-root access/search, except explicit shared readonly requirements/base artifacts.
-4. No peer metadata, solution hints, summaries, findings, status, progress logs or shared progress files until BOTH outputs seal, even during serial execution. Keep evidence in the owned root. If contaminated, stop and return contamination evidence for a new paired round.
-5. Own production code and unit/TDD, following the assigned developer's specialization unchanged. `test-engineer` owns independent verification and test/fixture-only changes; `performance-engineer` owns planned measurement and retests measured fixes. No assertion weakening or overlapping test edits; use `conflicts_with` or separate roots.
-6. Never commit/push/merge or modify the original shared checkout to expose results. Record commands/exit codes, results, rationale and limits; seal successful OR unsuccessful output using the interfaces above.
-7. After sealing make no edits. Return blockers/next owner to TeamLead; no self-approval, nested delegation or outbound sends. Honor `outbound_communication_policy.mode: request_only`.
+### Candidate Seals
 
-## Test role: independent verification
+- Candidate, SDET and architect independently inventory the **actual Git worktree delta**, including staged and unstaged changes and all nonignored untracked paths, against the pinned base plus approved replay. Inspect the whole root before testing scope membership; a pathspec-limited diff alone can hide out-of-scope edits. Account separately for the frozen Step-1 overlay by its pinned file hashes. Exclude only identified generated artifacts; a new source file is not an artifact merely because it is untracked. Check HEAD against the pinned base. Use regular-file adds/modifications/deletions; reject unsupported type or tracked mode changes rather than silently dropping them.
+- Before audit, each completed candidate emits `candidate_seal` using the trusted installed [Get-CandidateSeal.ps1](scripts/Get-CandidateSeal.ps1), never a candidate-modified copy: `-Root <own root> -Changes <array of {path,change}>`. The output is `{path,change,sha256}` per path (`change: added | modified | deleted`, SHA-256 of regular-file raw bytes, `null` tombstone for absence). The helper rejects links and type conflicts. Lead pins the latest seal as `paired_comparison.candidate_changed_files.<id>` and pins candidate scope and required cases separately; SDET echoes the pins unchanged. A missing seal blocks even under waiver.
+- For a live root, invoke `Get-CandidateSeal.ps1 -Root <root> -Changes <pinned seal> -Verify -CurrentChanges <fresh path/change records>`. The helper checks named paths' bytes/absence and rejects added/missing paths or changed kinds in the supplied inventory. It does not enumerate Git changes or validate tracked modes; independently inventory the root as above and reject unexpected source or unsupported mode/type changes. For private staging, omit `-CurrentChanges` and verify only selected entries. Never regenerate a pin to excuse drift.
 
-1. Require BOTH sealed candidate targets and shared frozen acceptance/tests/commands. Missing/unsealed identity blocks; never infer code from a claimed commit.
-2. Verify BOTH candidates independently, including a candidate with a sealed failure. In each assigned root validate base/snapshot and patch/snapshot manifest SHA-256 before/after runs; bind each command/exit/result to exact group/round/candidate/base/artifact/acceptance identity.
-3. Candidate unit/TDD additions remain separately sealed; they do not replace the common suite. Test/fixture or temporary harness changes require ONE consistent `harness_ref`, provenance/digest and composed tested identities for both. Never weaken assertions to select a winner; acceptance changes require a new frozen paired round.
-4. No first-run findings reach the other candidate before BOTH seals. No candidate repairs. Report each separately, distinguishing conclusive failure from unavailable/unexecuted checks and stating untested limits.
-5. Use `conflicts_with` for waiting/shared fixtures, ports, services and noisy resources even across worktrees; do not contaminate serialized measurements.
-6. After exact winner integration, retest actual integrated identity plus approved common tests ONCE. Production remediation returns to TeamLead, never a hidden verifier fix.
+### Paired Audit
 
-## Performance role: conditional measurements
+- Pre-disqualify non-completed candidates and reject completed roots with seal/inventory (`failed_seal`) or frozen-file (`failed_tampered_frozen_suite`) mismatch before execution. Report `pre_run_seals_match` and `pre_run_hashes_match` per candidate. If no eligible root remains, return a valid rejection (`status: "completed"`, `test_outcome: "not_run"`, `selected_base: "none"`, `port_items: []`).
+- Recheck complete inventory, candidate raw bytes and frozen bytes immediately before **and after** each build/test run on eligible roots, even on failure. Report `post_run_seals_unchanged` and `post_run_hashes_unchanged` per candidate. Use `"not_applicable"` for checks not run or frozen hashes under waiver, never for a production seal on an audited root. Post-run drift invalidates the audit and blocks selection and retry.
+- Without waiver, build and run the frozen acceptance scope and targeted candidate suites, including each candidate's own required cases. Use [Case Evidence](../dotnet-engineering/SKILL.md#case-evidence) and retain per-candidate outcomes, acceptance results and summaries. A candidate is `"passed"` only with successful build, intact seals, valid frozen acceptance and candidate case evidence, and no targeted failures. Missing/skipped required cases on an audited root make the audit incomplete, not an ordinary failure. With waiver, still build and statically audit eligible roots; clean results are `"build_only_waived"`, `test_outcome: "not_run"`, with no ports.
+- When both eligible candidates pass, prefer contract fit, then simplicity and maintenance, then named coverage. Record a concrete difference or equivalence in `selection_rationale`; no model-label preference or forced port. Use the same contract/simplicity criteria under waiver. A port must add a concrete benefit and come from a Step-2-completed donor with valid pre/post seal and frozen checks and non-empty `verified_by_tests` backed by its passing results. Include sealed donor-only covering test files as port items; no duplicate methods or conflicting destination bytes.
+- Lead checks the **latest** audit before synthesis. Incomplete/blocked audit: retry at most once with corrected test/filter/environment context, never on post-run drift. On unresolved invalidity, stop and retain roots. For a valid audit with no eligible winner, do not retry the audit; replan candidates once or return `needs_revision`. Otherwise require completed winner status, eligible outcome, intact applicable seal/hash checks for winner and every donor, and unchanged lead pins. Never synthesize from provisional evidence.
 
-1. Measure only when acceptance or a justified risk requires it, after BOTH seals. Receive both candidate targets, equal frozen budgets/tests/limits and exact artifacts.
-2. Use the same baseline/workload/environment/commands and requirements or explicitly agreed-assumption budgets. No arbitrary thresholds, invented gains or unauthorized live/prod load.
-3. Validate manifest digests before/after in assigned roots; bind results to group/round/candidate/base/artifact/acceptance/harness and exact tested identity. Harness changes must be consistent/provenanced for both.
-4. Serialize noisy measurements with `conflicts_with` against ALL competing builds/tests/load on shared CPU, memory, disk and network, even across worktrees. Include waiting/shared services, ports and fixtures. Worktrees are not noise isolation.
-5. Required unavailable measurements block; state unmeasured limits. Retest measured fixes on actual integrated identity; revisions invalidate affected evidence. Route substantive .NET fixes to TeamLead for a paired round.
+### Paired Integration
 
-## TeamLead role: compare, select and remediate
+1. **Preflight before any destination write/delete:** Validate the latest audit and recheck whole inventory and pinned raw bytes of the winner **and every selected donor**, including their frozen files. Check main `HEAD == base_commit` and every target path (winner delta, frozen files, ports) against intake. Replayed dirty paths must match their snapshot state, including deletions; block any non-replayed dirty target. For clean tracked targets, use Git checkout/filter semantics to compare expected checkout content and check tracked modes, index drift and file type; do not compare raw Git blob bytes to Windows working-tree bytes. Require true absence for an absent target. Block out-of-scope, conflicting, or unprovable targets before writing main.
+2. **Stage, then apply:** Stage selected regular files (including frozen files and donor-only covering tests) and deletion tombstones in fresh owned staging (`worktree_state.owned_staging_paths`). Verify staged inputs against their pins. A port into a winner file must use only the approved hunk from the verified donor bytes: record both input hashes, the scoped diff and the resulting staged hash. Block conflicting edits rather than silently resolving them. Pin the final transfer map, recheck destination preconditions immediately before each write, and apply only the staged bytes/deletions, never live candidate files.
+3. **Verify and retain evidence:** Capture before state before each write/delete. Record actual changed paths with before/after hash, type and tracked mode or absence (`integration_changes`), including any path partly changed by a failed operation. If apply or post-apply verification fails, stop, preserve evidence and owned paths, and return `needs_revision`; no blind retry/reset. Full transactional recovery is out of scope.
+4. **Final checks:** Verify integrated bytes/tombstones, frozen SHA-256 (`integrated_frozen_suite_hashes_verified: true` when applicable), targeted build/tests and diagnostics. Exact-match the winner's audited frozen cases against **only** integrated frozen results; separately require passing presence of winner-required unit and port cases. Under waiver require build-only verification, `port_items: []`, and frozen hash status `"not_applicable"`; production seals still apply.
 
-- Compare specialist evidence only: correctness, contracts and user product constraints FIRST, then simplicity, maintainability and measured metrics. Delegate unresolved technical judgments or block.
-- No votes, personality preferences or presumed model/runtime diversity. Models are user-configurable; a different agent name is not diversity. Report only diversity actually tested.
-- Neither qualifies -> diagnosis/replan and new PAIRED round or block; no silent hybrid or solo repair.
-- Substantive changes invalidate evidence and require a new paired round with equal frozen inputs, fresh contexts/seals and retests.
-- Only explicitly TeamLead-approved trivial mechanical nonsemantic fixes (format/comment-only; NO behavior, contract, test, dependency, build or eligibility change) may avoid a new pair. Still reseal, retest/review affected evidence and reconfirm selection.
-- Record `selection_record` with group/round, selected/rejected identities, selected artifact, evidence refs and reasons. Required missing/blocked/failed/skipped checks block selection/release absent an explicit authorized waiver. Record waivers; never label them passes. This does not make an unsealed output comparable or a failing candidate eligible.
-- A conclusively failing loser does not block a verified passing winner; required independent verification still runs in BOTH roots. Distinguish losing-candidate failure from missing verification or failed winner/integrated eligibility checks.
+## Hard Boundaries & Safety Rules
 
-## Operational role: integrate_selected
-
-1. Require BOTH seals, completed independent comparison, `selection_record` and winner evidence. Run in a fresh operational context, not either candidate's implementation context.
-2. Recheck the shared dirty baseline, winner manifest and hashes. Foreign drift/conflicts block; never overwrite user work.
-3. Apply EXACTLY ONE selected patch/snapshot plus approved common tests ONCE. No assumed cherry-pick/candidate commit, forced commit, mixed partial solutions or duplicate accepted tests from both.
-4. Return actual `integrated_artifact_ref`, preservation evidence, retained paths/blockers in `integration_result` for retest and gates. Any revision invalidates affected evidence.
-
-## Review, release and documentation roles
-
-- Load only for divergence input. Artifact review/release/documentation handoffs require completed independent comparison/selection after BOTH seals. Use selected/integrated evidence, not losing-candidate claims, stale verification or assumed candidate commits.
-- Plan-scope security review stays before implementation under its existing complexity gate; it reviews the plan, not candidate artifacts. It does NOT wait for seals/selection. Post-selection artifact prerequisites apply to wave/artifact review, not plan validation.
-- Apply existing security, C#/NuGet and verified-deployment activation/approval gates unchanged to selected/integrated accumulated changes. Do not force deployment review from generic extensions or require two extra candidate reviews.
-- Bind specialist retests and review findings to the SAME actual integrated artifact/root/revision; reject stale evidence after edits. `code-quality-engineer` may provide source-grounded simplicity/maintainability analysis after BOTH seals, not votes or self-selected fixes.
-- Reviewers return findings/remediation to TeamLead, never silently patch production or bypass paired remediation. A nontrivial .NET simplification is not a solo `code-quality-engineer` implementation.
-- Release requires winner `artifact_ref` mapped through `selection_record` to actual `integrated_artifact_ref`/release revision, with independent tests, applicable measurements and reviews. Comparison patches are not release artifacts; normal committed/approved artifact rules and step approvals still apply.
-- Release/docs consume only applicable winner/integrated evidence; no untested model/runtime-diversity claims or pre-seal peer hints. Documentation uses the assigned root and returns discrepancies to TeamLead.
-- Required missing/blocked/failed/skipped validation blocks absent an explicit authorized waiver; a report-only note or accepted-risk prose is not authorization. Retain role boundaries, capability preconditions and communication approvals.
-
-## Operational role: cleanup_worktrees
-
-- Delegate only after integration and needed diagnostics. Remove ONLY explicit owned candidate paths, never repository roots, foreign changes or broad directory trees.
-- Preserve failure evidence, including worktrees still needed for diagnostics. Return retained paths, blockers and next owner; no automatic cleanup by candidates.
+- **No cross-worker file collisions:** Parallel slice workers MUST have strictly disjoint `allowed_paths`. Shared hotspot files (`*.csproj`, `Directory.Packages.props`, `Directory.Build.*`, `Program.cs`, `Startup.cs`, DI `ServiceCollectionExtensions.cs`) may be assigned to **at most one designated writer** (such as `senior-csharp-integrator` for DI/config/project wiring or `senior-csharp-architect` when coupled to core logic) when cross-slice contracts are locked; otherwise run sequentially or assign to `senior-csharp-architect`.
+- **No silent assertion weakening:** Neither `senior-csharp-sdet` nor `senior-csharp-architect` may delete or weaken existing tests to force green status.
+- **Cross-model edit compatibility:** Workers declaring `edit` + `execute` satisfy file edits across all configured model families via native edit tools or deterministic UTF-8 shell writes within `allowed_paths`. Never block a worker for an unmounted native editor.
+- **Clean handoff to `TeamLead`:** `dotnet-lead` never commits, pushes, opens PRs, or bypasses `TeamLead`'s external specialists (`test-engineer`, `performance-engineer`, `independent-reviewer`, `application-security-engineer`, `release-engineer`). Return one consolidated `changed_files` list, exact `verification_evidence`, `blend_summary`, and `next_owner: TeamLead`.

@@ -181,7 +181,7 @@ try {
 
     # -------------------------------------------------------------------------
     # Test 8: Valid nested target root (e.g. sibling subdirectory inside fleet root)
-    # Target clone inside source directory (like C:\source\agents-fleet\project-light)
+    # Target clone inside source directory
     # Must be allowed as long as actual config items (.github, .claude) do not overlap
     # Target without .claude should have .github copied and .claude absent
     # -------------------------------------------------------------------------

@@ -20,7 +20,7 @@ Run from the repository root in `pwsh`, using the script bundled with this skill
 .\.github\skills\repo-without-agents\scripts\repo-without-agents.ps1 -RepoUrl <repo-url> -TargetDir <target-directory>
 ```
 
-Both parameters are required; supply the repository URL and a new target directory.
+Both parameters are required. Supply a repository URL or local repository path and a new target directory.
 
 ### Copying agent configuration (AI related) into cloned repos
 
@@ -71,7 +71,7 @@ Strict **three-step** workflow. Never combine steps into a single run.
 
 ### Step 1 — Clone
 
-1. Ask user for repo URL and target dir if not provided.
+1. Ask for the repository URL or path and the target directory if either is missing. Do not select a default repository.
 2. Target dir must not exist — script throws if it does.
 3. Run `repo-without-agents.ps1`; report resolved path and excluded paths, including root `AGENTS.md`.
 4. Surface any `git clone` or sparse-checkout failure verbatim without retry.

@@ -1,7 +1,13 @@
 {
   "mcpServers": {
+    "workiq": {
+      "type": "stdio",
+      "command": "npx",
+      "args": ["-y", "@microsoft/workiq@latest", "mcp"],
+      "tools": ["*"]
+    },
     "azure-mcp": {
-      "type": "local",
+      "type": "stdio",
       "command": "npx",
       "tools": [
         "*"
@@ -11,6 +17,20 @@
         "@azure/mcp@latest",
         "server",
         "start"
+      ]
+    },
+    "ado": {
+      "type": "stdio",
+      "command": "npx",
+      "tools": [
+        "*"
+      ],
+      "args": [
+        "-y",
+        "@azure-devops/mcp@latest",
+        "${AZURE_DEVOPS_ORG}",
+        "--authentication",
+        "azcli"
       ]
     }
   }

@@ -15,15 +15,15 @@ description: 'Prompt and workflow for generating conventional commit messages us
 
 1. Run `git status` to review changed files.
 2. Run `git diff` or `git diff --cached` to inspect changes.
-3. Stage your changes with `git add <file>`.
-4. Construct your commit message using the following XML structure.
-5. After generating your commit message, Copilot will automatically run the following command in your integrated terminal (no confirmation needed):
+3. Draft the commit message using the structure below. Stop here unless the user explicitly requested or approved committing these changes for this task. Invoking this skill, requesting a branch, or passing review is not authorization.
+4. With authorization, stage only the requested changes. If that would include unrelated staged work, stop before staging and preserve the index.
+5. Verify the staged diff matches the approved scope, then commit:
 
 ```bash
 git commit -m "type(scope): description"
 ```
 
-6. Just execute this prompt and Copilot will handle the commit for you in the terminal.
+6. Report the local commit. Do not push or merge without separate authorization.
 
 ### Commit Message Structure
 
@@ -77,6 +77,6 @@ Example: `[High] feat(auth): rotate signing keys on login`
 ```xml
 <final-step>
 	<cmd>git commit -m "type(scope): description"</cmd>
-	<note>Replace with your constructed message. Include body and footer if needed.</note>
+	<note>Run only after the authorization and staged-diff checks above. Include body and footer if needed.</note>
 </final-step>
 ```

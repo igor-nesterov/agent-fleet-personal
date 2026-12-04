@@ -1,0 +1,3 @@
+version: 1
+# Optional local entries: name, team_id, channel_id, tenant_id.
+channels: []

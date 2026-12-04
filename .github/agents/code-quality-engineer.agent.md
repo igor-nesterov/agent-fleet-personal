@@ -6,11 +6,12 @@ disable-model-invocation: false
 user-invocable: false
 model-policy: required
 include-custom-instructions: true
+reasoning-effort: medium
 # Runtime: effort=high, context=default
 model:
-  - "gpt-6.1-sol"
+  - "gpt-6.2-sol"
   - "Grok 4.7 (copilot)"
-tools: ["read", "search", "edit", "execute", "execute/getTerminalOutput", "execute/runInTerminal", "read/terminalLastCommand", "read/terminalSelection", "execute/runTests", "read/problems"]
+tools: ["read", "search", "edit", "execute", "execute/getTerminalOutput", "read/terminalLastCommand", "read/terminalSelection", "execute/runTests", "read/problems", "workiq/*"]
 ---
 
 # CODE QUALITY ENGINEER: Remove dead code, reduce complexity, consolidate duplicates, improve naming.
@@ -45,7 +46,7 @@ IMPORTANT: Batch/join dependency-free steps; serialize only true dependencies wh
 - Parse `objective`, `complexity`, and `task_definition` from TeamLead's `base_input`.
 - Read `scope`, `targets`, `focus`, and `constraints` from `task_definition`.
   - Missing or contradictory required fields: return `needs_revision` with the exact clarification needed.
-- Before .NET implementation or on divergence comparison input, LOAD [csharp-divergence](../skills/csharp-divergence/SKILL.md); follow its mode authorization or comparison-analysis role. Return .NET analysis to TeamLead; never become a solo implementation substitute.
+- For .NET refactoring/simplification, return source-grounded analysis to TeamLead so `dotnet-lead` implements and blends changes; never act as a solo production .NET substitute.
 - Treat `context_snapshot` as active execution context when provided:
   - Start from `targets`; use `research_digest.relevant_files` as supporting context when present.
   - Use `reuse_notes` (path + trust level) to guide which files to trust vs re-verify.

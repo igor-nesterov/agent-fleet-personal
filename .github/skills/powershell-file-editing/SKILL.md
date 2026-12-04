@@ -145,3 +145,6 @@ $subscription = $result.ResolvedSubscription
   array shape, element types, and JSON output.
 - Do not invent a new runner, runtime, or Pester version for a file
   that already has a harness.
+
+- Use the repository's configured package source and test entry point in CI.
+  Run tests in parallel only after verifying suite isolation.

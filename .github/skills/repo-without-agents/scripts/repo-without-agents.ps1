@@ -1,10 +1,6 @@
 param(
-    [Parameter(Mandatory)]
-    [ValidateNotNullOrEmpty()]
-    [string]$RepoUrl,
-    [Parameter(Mandatory)]
-    [ValidateNotNullOrEmpty()]
-    [string]$TargetDir
+    [Parameter(Mandatory)][string]$RepoUrl,
+    [Parameter(Mandatory)][string]$TargetDir
 )
 
 $ErrorActionPreference = "Stop"
@@ -38,7 +34,7 @@ if (Test-Path $TargetDir) {
     throw "Target directory '$TargetDir' already exists."
 }
 
-git clone --no-checkout $RepoUrl $TargetDir
+git clone --no-checkout -- $RepoUrl $TargetDir
 
 if ($LASTEXITCODE -ne 0) {
     throw "git clone failed."
