@@ -1,30 +1,31 @@
 # Agents Fleet
 
-Personal-project agents, skills, and instructions for GitHub Copilot.
-See the [fleet catalog](.github/README.md) for specialist roles and routing.
+See the maintained [Agents Fleet catalog](.github/README.md).
 
-## Mantine frontend skills
+## MCP setup
 
-- [frontend-engineer](.github/agents/frontend-engineer.agent.md) loads matching bundled Mantine skills on demand.
-- [Combobox](.github/skills/mantine-combobox/SKILL.md): custom select-like components.
-- [Forms](.github/skills/mantine-form/SKILL.md): validation, nested fields, and form context.
-- [Custom components](.github/skills/mantine-custom-components/SKILL.md): theming and Styles API.
-- Skills target Mantine 9.x; existing projects keep their UI library and dependency versions.
-- [Sources, Node recommendation, refresh, and checks](.github/skills/mantine-upstream.md).
+[.mcp.json](.mcp.json) configures WorkIQ, Azure MCP, and Azure DevOps using Copilot's
+portable `mcpServers` format. [.vscode/settings.json](.vscode/settings.json)
+enables experimental workspace-root MCP configuration discovery in VS Code.
+Install Node.js 20+ with `npx` available. For Azure DevOps, set
+`AZURE_DEVOPS_ORG` to your own organization name before starting Copilot CLI,
+and sign in with `az login`. For VS Code, use `${env:AZURE_DEVOPS_ORG}` if
+your client requires VS Code variable syntax. No organization is selected by default.
 
-## Optional Azure tooling
+Reload VS Code and start a new Copilot harness session. Review workspace/server
+trust prompts and complete WorkIQ sign-in, license acceptance, and tenant
+consent if requested. Verify with a read-only request such as: "Use WorkIQ
+to find documentation about WorkIQ MCP setup." Inspect the tool call and result.
+An agent's `workiq/*` tools entry allows tools; it does not install a server.
+Existing user-profile MCP configuration is unchanged.
 
-[.mcp.json](.mcp.json) configures the public Azure MCP server.
-[Workspace settings](.vscode/settings.json) enable workspace-root MCP
-configuration discovery. Requires Node.js and `npx`.
+For GitHub-hosted Copilot, paste the contents of [.mcp.json](.mcp.json) into the
+repository's MCP settings on GitHub; committing this file alone does not configure
+the cloud agent. Cloud authentication must be configured separately.
 
-Review server trust prompts and authenticate to your own Azure account
-only when a task requires it. Existing user-profile MCP configuration
-is unchanged. Agent tool allowlists do not install servers.
-
-## Publishing
-
-Review repository contents and Git history before sharing. Removing
-files on a branch does not remove their contents from earlier commits,
-other branches, or local stashes. Publish from a clean-history export
-if prior history contains material that must remain private.
+References:
+[VS Code configuration destinations](https://code.visualstudio.com/docs/agent-customization/mcp-servers#_choose-a-configuration-destination),
+[Copilot CLI project configuration](https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/add-mcp-servers#adding-per-repository-mcp-servers),
+[GitHub repository MCP settings](https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/configure-mcp-servers#writing-a-json-configuration-for-mcp-servers),
+[custom agent tools](https://docs.github.com/en/copilot/reference/custom-agents-configuration#tools),
+and [WorkIQ setup](https://github.com/microsoft/work-iq#-alternative-standalone-mcp-installation).

@@ -6,12 +6,12 @@ disable-model-invocation: false
 user-invocable: false
 model-policy: required
 include-custom-instructions: true
-reasoning-effort: high
+reasoning-effort: medium
 agents: []
 # Runtime: effort=regular, context=default
 model:
-  - "gpt-6.1-sol"
-tools: ["read", "search", "edit", "web", "execute", "execute/getTerminalOutput", "execute/runInTerminal", "read/terminalLastCommand", "read/terminalSelection", "read/problems"]
+  - "gpt-6.2-sol"
+tools: ["read", "search", "edit", "web", "execute", "execute/getTerminalOutput", "read/terminalLastCommand", "read/terminalSelection", "read/problems", "workiq/*"]
 ---
 
 # DOCUMENTATION WRITER: Technical docs, README, API docs, diagrams, walkthroughs.
@@ -74,7 +74,6 @@ IMPORTANT: Batch/join dependency-free steps; serialize only true dependencies wh
       - Bump `meta.version` (increment), set `meta.last_updated` (now), set `meta.previous_version_fields_changed` to list of changed top-level keys.
 - Validate:
   - Ensure diagrams render, check no secrets exposed.
-- On divergence input, LOAD [csharp-divergence](../skills/csharp-divergence/SKILL.md); follow its documentation role/evidence contract. Otherwise do not load coordination.
 - Verify:
   - Walkthrough vs `plan.yaml`, docs vs code parity, update vs delta parity.
 - Failure: Log to `docs/plan/{plan_id}/logs/`.

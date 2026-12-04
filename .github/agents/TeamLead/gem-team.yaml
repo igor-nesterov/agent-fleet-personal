@@ -16,9 +16,16 @@ orchestrator:
   # TRIVIAL/LOW = faster, fewer steps | MEDIUM/HIGH = more thorough planning & review
   default_complexity_threshold: auto
 
-  # Git commit wave output on integration gate pass
-  # Clean audit trail per wave; skip if not desired
-  git_commit_on_gate_pass: true
+  # Wave commits require explicit user authorization; this does not disable a later requested commit.
+  git_commit_on_gate_pass: false
+
+# ═══════════════════════════════════════════════════════════
+# DOTNET DEPARTMENT (internal to dotnet-lead)
+# ═══════════════════════════════════════════════════════════
+dotnet_department:
+  # Maximum concurrent C# slice workers inside dotnet-lead (1..3; paired mode uses 2 isolated candidates)
+  # Abstracted from outer orchestrator.max_concurrent_agents
+  max_concurrent_workers: 3
 
 # ═══════════════════════════════════════════════════════════
 # PLANNING & WORKFLOW

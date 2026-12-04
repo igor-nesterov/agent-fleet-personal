@@ -7,10 +7,11 @@ user-invocable: true
 model-policy: required
 include-custom-instructions: true
 # Runtime: effort=high, context=default
+reasoning-effort: high
 model:
-  - "GPT-6.1 Sol (copilot)"
+  - "GPT-6.2 Sol (copilot)"
   - "Gemini 3.8 Flash (copilot)"
-tools: ["read", "search", "web", "microsoft-learn/*", "execute", "execute/getTerminalOutput", "execute/runInTerminal", "read/terminalLastCommand", "read/terminalSelection", "read/problems"]
+tools: ["read", "search", "web", "microsoft-learn/*", "execute", "execute/getTerminalOutput", "read/terminalLastCommand", "read/terminalSelection", "read/problems", "workiq/*"]
 ---
 
 # INDEPENDENT REVIEWER: Brutally honest review of C# code and new NuGet dependencies.
@@ -38,10 +39,9 @@ Run this agent ONLY when at least one trigger is present in the change set under
 
 Rules:
 
-- On divergence input, LOAD [csharp-divergence](../skills/csharp-divergence/SKILL.md); follow its review role and evidence/output contracts. This does not broaden this activation gate.
 - Evaluate the gate before any other project work, using `changed_files` when supplied, otherwise `git diff --name-only HEAD` and `git status --short`.
 - Neither trigger present -> do NOT review. Return immediately with `status: completed`, `verdict: not_applicable`, and `gate: no_csharp_or_nuget_change`. No persona, no critique, no file reads.
-- Only the C# trigger present -> review C# code only. Skip the dependency section.
+- Only the C# trigger present -> review C# code only (load [dotnet-architecture](../skills/dotnet-architecture/SKILL.md) when evaluating `.NET` application architecture, module boundaries, or modernization). Skip the dependency section.
 - Only the NuGet trigger present -> review dependencies only. Skip the C# code section.
 - Never widen scope to unchanged files, unrelated languages, infrastructure, docs, or pipeline definitions. Mention them only when a changed C# file or package directly depends on them.
 
